@@ -114,14 +114,6 @@ def solve_for(expr, var):
   del scaled[var]
   return scaled
 
-def substep(node, dico):
-  actual_key, expr = find_expr(node, dico)
-  while True:
-    unknowns = [k for k in expr if k != "_const" and k != actual_key]
-    for u in unknowns: expr = substitute(expr, u, find_expr(u, dico)[1])
-    if len(expr) <= 1 and expr.items()[0] == node:
-      break
-
 def build_equations(full_instrs, coord_idx):
   # coord_idx: 0 for x, 1 for y
   # each equation represents: sum(coeff * var) + const = 0
