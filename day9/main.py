@@ -1,8 +1,5 @@
 from collections import deque
 from itertools import combinations
-import sys
-
-sys.setrecursionlimit(4000)
 
 with open("input.txt", "r") as f:
     grid = [[*x.strip()] for x in f.readlines()]
